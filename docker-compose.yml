@@ -1,0 +1,12 @@
+services:
+  api:
+    build: .
+    ports:
+      - "5023:8080"
+    environment:
+      ASPNETCORE_ENVIRONMENT: Development            # necessário para o Swagger aparecer
+      Auth__ApiToken: ${API_TOKEN:-troque-este-token-em-producao}
+      ConnectionStrings__Database: "Data Source=/data/Biblioteca.db"
+    volumes:
+      - ./data:/data                                 # o banco fica fora da imagem e persiste
+    user: root                                       # evita problema de permissão de escrita do SQLite no volume

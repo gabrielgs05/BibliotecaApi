@@ -1,0 +1,35 @@
+@BibliotecaApi_HostAddress = http://localhost:5023
+@token = troque-este-token-em-producao
+
+### Listar livros (exige token)
+GET {{BibliotecaApi_HostAddress}}/livro/listar
+Authorization: Bearer {{token}}
+Accept: application/json
+
+### Cadastrar livro (exige token; ISBN com exatamente 13 dígitos)
+POST {{BibliotecaApi_HostAddress}}/livro/cadastrar
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{ "titulo": "O Senhor dos Anéis", "autor": "J.R.R. Tolkien", "isbn": "9788533613379" }
+
+### Cadastrar usuário (exige token)
+POST {{BibliotecaApi_HostAddress}}/usuario/cadastrar
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{ "nome": "Maria", "cpf": "99988877766", "email": "maria@email.com" }
+
+### Cadastrar empréstimo (exige token)
+POST {{BibliotecaApi_HostAddress}}/emprestimo/cadastrar
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{ "idUsuario": 1, "idLivro": 2, "dataPrevistaDevolucao": "2030-01-01T00:00:00" }
+
+### Devolver empréstimo (exige token)
+POST {{BibliotecaApi_HostAddress}}/emprestimo/devolver
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{ "idEmprestimo": 1 }
